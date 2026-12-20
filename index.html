@@ -188,7 +188,7 @@ const Q = [
 
 { id:"gender", type:"single", skip:"Skip",
   title:"How do you describe yourself?",
-  options:[o("woman","Woman"),o("man","Man"),o("nonbinary","Non-binary"),o("self","Prefer to self-describe")] },
+  options:[o("woman","Woman"),o("man","Man"),o("nonbinary","Non-binary"),o("other","Another identity")] },
 
 { id:"city", type:"single",
   title:"Where do you live?",
@@ -229,7 +229,7 @@ const Q = [
   title:"Do you live in different cities?",
   options:[o("yes","Yes, most of the time"),o("sometimes","Sometimes"),o("no","No")] },
 
-{ id:"family_know", type:"single", skip:"Skip", show:() => (isCouple() || isDating()) && young(),
+{ id:"family_know", type:"single", skip:"Skip", show:() => (st()==="relationship" || isDating()) && young(),
   title:"Who in your family knows about the two of you?",
   options:[o("all","Everyone who matters"),o("some","Some people"),o("none","No one yet")] },
 
@@ -351,7 +351,7 @@ const Q = [
     const list = [];
     if (isCouple() || isDating()) list.push(o("communication","Talking things through better"),o("conflict","Handling arguments calmly"),o("spark","Keeping the spark alive"),o("dates","Date and plan ideas"));
     if (isCouple() && !young()) list.push(o("parenting","Parenting as a team"));
-    if (isCouple() && young()) list.push(o("distance","Staying close across distance"));
+    if (isCouple() && young() && (A.long_distance==="yes" || A.long_distance==="sometimes")) list.push(o("distance","Staying close across distance"));
     if (openToMeeting()) list.push(o("meet","Meeting someone genuine"),o("know_want","Knowing what I want in a partner"));
     if (st()==="separated" || st()==="widowed") list.push(o("restart","Moving on and starting again"));
     if (older() && openToMeeting()) list.push(o("companion","Finding companionship"));
