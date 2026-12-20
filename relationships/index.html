@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--hot);border-radius:99px;transition:width .3s}
 .back{border:0;background:none;min-height:44px;min-width:44px;padding:0 6px;font-weight:600;color:var(--mut)}
-.back[hidden]{display:none}
+.back[hidden],.top[hidden]{display:none}
 main{flex:1;padding:8px 0 28px}
 .hero{background:var(--hot);color:var(--hotink);margin:0 -16px;padding:28px 20px 30px;border-radius:0 0 28px 28px}
 .hero svg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto 18px}
@@ -120,7 +120,7 @@ async function flushQueue(){
 <script>
 {
 /* ================= Questions ================= */
-const VERSION = "2026-12-a";
+const VERSION = "2026-12-b";
 const TOPICS = a => [
  ['time','Time together'],['money','Money and spending'],['phone','Phone and social media'],['friends','Friends'],['family','Family'],
  ['future','Plans for the future'],['work','Work or studies'],['trust','Trust'],
@@ -139,8 +139,8 @@ const livingish = a => a.status==='living'||a.status==='married';
 const partner = a => grp(a)==='partner';
 const ended = a => a.status==='ended_recent'||a.status==='ended_past';
 
-const COACH = {tag:'Idea 1',text:'A private coach and a 2-minute daily check-in that help you understand what you want, and become someone a partner can rely on. Only you can see it.'};
-const SHARED = {tag:'Idea 2',text:'A shared space for two. When the same argument keeps coming back, an AI listens to both sides, helps you agree who does what, and checks in on it later.'};
+const COACH = {text:'A private coach and a 2-minute daily check-in that help you understand what you want, and become someone a partner can rely on. Only you can see it.'};
+const SHARED = {text:'A shared space for two. When the same argument keeps coming back, an AI listens to both sides, helps you agree who does what, and checks in on it later.'};
 
 const Q = [
  /* ---- About you ---- */
@@ -199,7 +199,7 @@ const Q = [
  {id:'i_coach_freq',idea:COACH,type:'one',t:'How often would you use it?',o:[['daily','Every day'],['few','A few times a week'],['weekly','About once a week'],['sometimes','Now and then'],['never','Never']],grp:'coach'},
  {id:'i_shared_use',idea:SHARED,type:'scale',t:a=>partner(a)?'How useful would this be for the two of you?':'If you were in a relationship, how useful would this be?',s:SCALE('Not useful','Very useful'),grp:'shared'},
  {id:'i_shared_try',show:partner,idea:SHARED,type:'one',t:'Would you and your partner try it?',o:[['yes','Yes'],['maybe','Maybe'],['me','I would, my partner wouldn\u2019t'],['no','No']],grp:'shared'},
- {id:'i_keep',show:partner,type:'one',t:'If you could have only one, which would you keep?',o:[['coach','Idea 1: the private coach'],['shared','Idea 2: the shared space'],['neither','Neither']]},
+ {id:'i_keep',show:partner,type:'one',t:'If you could have only one, which would you keep?',o:[['coach','The private coach'],['shared','The shared space for two'],['neither','Neither']]},
  {id:'i_worry',type:'multi',max:2,t:'What would worry you about these ideas?',sub:'Pick up to 2.',o:a=>[['privacy','Privacy of my chats'],['wrong','The AI getting it wrong'],['awkward','It feels awkward'],...(partner(a)?[['against','My partner using it against me']]:[]),['cost','The cost'],['found','Someone finding out'],['nothing','Nothing much',1]]},
 
  /* ---- Paying ---- */
@@ -253,7 +253,8 @@ function render(){
    return `<button type="button" class="opt${multi?' multi':''}" data-v="${esc(v)}" aria-pressed="${on}"><span class="mk" aria-hidden="true">${q.type==='rank'&&on?i+1:on?'\u2713':''}</span><span>${esc(l)}${note}</span></button>`}).join('')}</div>`;
   if(multi)body+=`<p class="hint" id="hint"></p><button class="pri" id="next" type="button">Next</button>`;
  }
- const idea=q.idea?`<div class="idea"><small>${esc(q.idea.tag)}</small><p>${esc(q.idea.text)}</p></div>`:'';
+ const tag=q.grp?((S.order==='coach-first')===(q.grp==='coach')?'Idea 1':'Idea 2'):'';
+ const idea=q.idea?`<div class="idea"><small>${tag}</small><p>${esc(q.idea.text)}</p></div>`:'';
  const skip=q.req?'':`<button class="ghost" id="skip" type="button">${esc(q.skipLabel||'Skip this question')}</button>`;
  main.innerHTML=`${idea}<p class="qno">${S.at+1} of ${vis.length}</p><h2 id="qt">${esc(val(q.t,a))}</h2>${q.sub?`<p class="sub">${esc(q.sub)}</p>`:''}${body}${skip}`;
  bind(q);
