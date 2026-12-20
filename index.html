@@ -439,13 +439,14 @@ function clearAnswersHiddenNow(){
 
 function render(){
   setProgress();
-  backBtn.hidden = !(phase === "q");
+  backBtn.hidden = !(phase === "q" || phase === "review");
   foot.innerHTML = "";
   if (phase === "intro") return renderIntro();
   if (phase === "under18") return renderUnder18();
   if (phase === "done") return renderDone();
   if (phase === "saving") return renderSaving();
   if (phase === "error") return renderError();
+  if (phase === "review") return renderReview();
   renderQ(current);
 }
 
@@ -474,6 +475,10 @@ function renderIntro(){
 
 function renderUnder18(){
   screen('<div class="center"><p class="big">🌱</p><h1>Thanks for stopping by</h1><p class="sub">This survey is for people aged 18 and over, so we won\'t ask you anything more. Nothing you tapped has been saved.</p></div>');
+}
+function renderReview(){
+  screen('<div class="center"><p class="big">✨</p><h1>That\'s everything</h1><p class="sub">Tap Submit to send your answers. You can still go back and change any of them.</p></div>');
+  foot.appendChild(btn("Submit", submit));
 }
 function renderSaving(){
   screen('<div class="center"><p class="big">⏳</p><h2>Sending your answers…</h2></div>');
@@ -507,9 +512,10 @@ function next(){
   clearAnswersHiddenNow();
   const v = visible(); const i = v.indexOf(current);
   history.push(current);
-  if (i + 1 < v.length) go(v[i+1]); else submit();
+  if (i + 1 < v.length) go(v[i+1]); else { phase = "review"; render(); }
 }
 function back(){
+  if (phase === "review" && history.length){ go(history.pop()); return; }
   if (!history.length){ phase = "intro"; render(); return; }
   go(history.pop());
 }
