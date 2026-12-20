@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relationships today survey</title>
+<meta name="claude:search" content="A short, phone-friendly survey about relationships and what people want from an app that helps with them. People pick their age group, optionally their relationship status, and answer one question per screen by tapping choices, scales and rankings, with no typing. Warm coral and plum colours, big tap targets and a progress bar, similar to a Typeform-style questionnaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6f1,#1b1020);--ink:light-dark(#2a1430,#fbeef3);--mut:light-dark(#6e5a72,#c3adc8);
+--card:light-dark(#ffffff,#28182e);--line:light-dark(#ecd9d3,#46304d);
+--hot:light-dark(#ef4a33,#ff6b52);--hotink:#fff;--sun:#ffc83d;--plum:light-dark(#2a1430,#3a2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,8vw,48px)}
+h2{font-size:clamp(23px,5.6vw,30px)}
+p{margin:8px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.app{max-width:620px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 16px}
+.top{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:2;display:flex;gap:12px;align-items:center}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hot);border-radius:99px;transition:width .3s}
+.back{border:0;background:none;min-height:44px;min-width:44px;padding:0 6px;font-weight:600;color:var(--mut)}
+.back[hidden]{display:none}
+main{flex:1;padding:8px 0 28px}
+.hero{background:var(--hot);color:var(--hotink);margin:0 -16px;padding:28px 20px 30px;border-radius:0 0 28px 28px}
+.hero svg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto 18px}
+.hero p{color:#fff3ee;font-size:18px}
+ul.facts{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+ul.facts li{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+ul.facts b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--hot);margin-top:8px;flex:none}
+.pri{display:block;width:100%;min-height:56px;border:0;border-radius:99px;background:var(--plum);color:#fff;font-weight:800;font-size:18px;padding:12px 20px}
+.pri:disabled{opacity:.4;cursor:default}
+.ghost{display:block;margin:10px auto 0;border:0;background:none;color:var(--mut);font-weight:600;min-height:44px;padding:6px 16px;text-decoration:underline;text-underline-offset:3px}
+.qno{color:var(--hot);font-weight:800;font-size:15px;margin:10px 0 6px}
+.sub{color:var(--mut);font-size:15px;margin-top:6px}
+.idea{background:var(--plum);color:#fff;border-radius:20px;padding:18px 18px 16px;margin:4px 0 18px}
+.idea small{display:block;color:var(--sun);font-weight:800;font-size:14px;margin-bottom:6px}
+.idea p{margin:0;font-size:17px}
+.opts{display:grid;gap:10px;margin:18px 0 20px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:54px;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:600;transition:border-color .15s,background .15s}
+.opt .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800}
+.opt.multi .mk{border-radius:7px}
+.opt[aria-pressed=true]{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 10%,var(--card))}
+.opt[aria-pressed=true] .mk{background:var(--hot);border-color:var(--hot);color:#fff}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:22px 0 8px}
+.scale button{min-height:60px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:800;font-size:20px}
+.scale button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.ends{display:flex;justify-content:space-between;gap:16px;color:var(--mut);font-size:14px;font-weight:600;margin-bottom:22px}
+.ends span:last-child{text-align:right}
+.hint{color:var(--mut);font-size:14px;min-height:20px;margin:-8px 0 12px}
+.done{text-align:center;padding-top:28px}
+.done svg{width:120px;height:120px;margin:0 auto 18px;display:block}
+details{margin-top:24px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+pre{overflow-x:auto;font-size:13px;white-space:pre-wrap;word-break:break-word}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top" id="top" hidden>
+  <button class="back" id="back" type="button" aria-label="Back to the previous question">Back</button>
+  <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" id="barw"><i id="bar" style="width:0%"></i></div>
+ </div>
+ <main id="main" aria-live="polite">
+  <section class="hero">
+   <svg viewBox="0 0 360 170" aria-hidden="true">
+    <ellipse cx="180" cy="158" rx="150" ry="9" fill="#000" opacity=".12"/>
+    <path d="M40 30h150a22 22 0 0 1 22 22v46a22 22 0 0 1-22 22H96l-30 26 4-26H40a22 22 0 0 1-22-22V52a22 22 0 0 1 22-22z" fill="#fff"/>
+    <path d="M170 56h150a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22h-30l4 22-28-22H170a22 22 0 0 1-22-22V78a22 22 0 0 1 22-22z" fill="#2a1430"/>
+    <rect x="42" y="56" width="120" height="12" rx="6" fill="#ef4a33" opacity=".35"/>
+    <rect x="42" y="78" width="84" height="12" rx="6" fill="#ef4a33" opacity=".35"/>
+    <circle cx="196" cy="98" r="12" fill="#ffc83d"/><circle cx="236" cy="98" r="12" fill="#fff" opacity=".9"/><circle cx="276" cy="98" r="12" fill="#fff" opacity=".5"/><circle cx="316" cy="98" r="12" fill="#fff" opacity=".25"/>
+   </svg>
+   <h1>Relationships today</h1>
+   <p>Tell us what you want from love and relationships, and what would really help. It takes about 5 minutes, and every answer is a tap.</p>
+  </section>
+  <ul class="facts">
+   <li><b></b><span>Anonymous. We never ask for your name, number or email.</span></li>
+   <li><b></b><span>Skip any question you'd rather not answer, and stop whenever you like.</span></li>
+   <li><b></b><span>Your answers help shape a new app for people in relationships and people looking for one.</span></li>
+  </ul>
+  <button class="pri" id="start" type="button">Start</button>
+  <p class="sub" style="text-align:center">By starting, you agree to share your anonymous answers.</p>
+ </main>
+</div>
+
+<script>
+/* ================= Where answers go =================
+   Answers go to an insert-only table. The key below is a publishable key:
+   it can add a response and can't read, change or delete any. */
+const ANSWERS_URL = "https://qjawjsgnlonfwyqclefi.supabase.co/rest/v1/survey_responses";
+const ANSWERS_KEY = "sb_publishable_aqp-yCH3UZRRW4iSw2EVdw_ZlH7TnvG";
+const QUEUE_KEY = "rs-queue-v1";
+
+async function submitAnswers(row){
+  const r = await fetch(ANSWERS_URL,{method:"POST",headers:{"apikey":ANSWERS_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)});
+  if(!r.ok) throw new Error("Not saved ("+r.status+")");
+}
+function queueLoad(){try{return JSON.parse(localStorage.getItem(QUEUE_KEY)||"[]")}catch(e){return []}}
+function queueSave(q){try{localStorage.setItem(QUEUE_KEY,JSON.stringify(q))}catch(e){}}
+async function sendOrQueue(row){
+  try{await submitAnswers(row);return true}
+  catch(e){const q=queueLoad();q.push(row);queueSave(q.slice(-5));return false}
+}
+async function flushQueue(){
+  const q=queueLoad();if(!q.length)return;
+  const left=[];for(const row of q){try{await submitAnswers(row)}catch(e){left.push(row)}}
+  queueSave(left);
+}
+</script>
+
+<script>
+{
+/* ================= Questions ================= */
+const VERSION = "2026-12-a";
+const TOPICS = a => [
+ ['time','Time together'],['money','Money and spending'],['phone','Phone and social media'],['friends','Friends'],['family','Family'],
+ ['future','Plans for the future'],['work','Work or studies'],['trust','Trust'],
+ ...(livingish(a)||a.status==='engaged'||grp(a)==='after'?[['chores','Chores and daily tasks']]:[]),
+ ...(a.status==='married'||a.status==='engaged'||grp(a)==='after'?[['inlaws','In-laws']]:[]),
+ ...((a.status==='married'||grp(a)==='after')&&!young(a)?[['kids','Children']]:[]),
+ ...(a.p_distance==='cities'||a.p_distance==='countries'?[['distance','Being apart']]:[]),
+ ['none','Nothing really',1]];
+const SCALE = (l,r)=>({lo:l,hi:r});
+
+const young = a => a.age==='18-24';
+const under35 = a => a.age==='18-24'||a.age==='25-34';
+const over45 = a => a.age==='45-54'||a.age==='55+';
+const grp = a => ({never:'single',ended_recent:'single',ended_past:'single',dating:'partner',living:'partner',engaged:'partner',married:'partner',separated:'after',divorced:'after',widowed:'widowed'}[a.status]||'general');
+const livingish = a => a.status==='living'||a.status==='married';
+const partner = a => grp(a)==='partner';
+const ended = a => a.status==='ended_recent'||a.status==='ended_past';
+
+const COACH = {tag:'Idea 1',text:'A private coach and a 2-minute daily check-in that help you understand what you want, and become someone a partner can rely on. Only you can see it.'};
+const SHARED = {tag:'Idea 2',text:'A shared space for two. When the same argument keeps coming back, an AI listens to both sides, helps you agree who does what, and checks in on it later.'};
+
+const Q = [
+ /* ---- About you ---- */
+ {id:'age',type:'one',req:1,t:'How old are you?',o:[['under18','Under 18'],['18-24','18 to 24'],['25-34','25 to 34'],['35-44','35 to 44'],['45-54','45 to 54'],['55+','55 or older']]},
+ {id:'gender',type:'one',t:'How do you describe yourself?',o:[['woman','Woman'],['man','Man'],['nonbinary','Non-binary'],['na','Prefer not to say']]},
+ {id:'work',type:'one',t:'What do you do?',o:a=>[...(!over45(a)?[['student','Student']]:[]),['job','Working in a job'],['self','Self-employed or own business'],['looking','Looking for work'],['home','Homemaker'],...(over45(a)?[['retired','Retired']]:[]),['other','Something else']]},
+ {id:'city',type:'one',t:'Where do you live?',o:[['metro','A big metro city','Delhi NCR, Mumbai, Bengaluru, Hyderabad, Chennai, Kolkata, Pune'],['city','Another city'],['town','A town or village'],['abroad','Outside India']]},
+ {id:'status',type:'one',t:'Which best describes you right now?',sub:'Optional. It helps us show questions that fit you.',skipLabel:'Prefer not to say',o:[
+  ['never','Single, never been in a relationship'],['ended_recent','Single, a relationship ended in the last year'],['ended_past','Single, a relationship ended over a year ago'],
+  ['dating','In a relationship'],['living','Living together'],['engaged','Engaged'],['married','Married'],
+  ['separated','Separated'],['divorced','Divorced'],['widowed','Widowed']]},
+
+ /* ---- In a relationship ---- */
+ {id:'p_length',show:partner,type:'one',t:a=>a.status==='married'?'How long have you been married?':'How long have you been together?',o:a=>[['lt1','Under 1 year'],['1to3','1 to 3 years'],['3to10','3 to 10 years'],...(!young(a)?[['gt10','Over 10 years']]:[])]},
+ {id:'p_distance',show:a=>partner(a)&&!livingish(a),type:'one',t:'Where do you each live?',o:[['same','Same city'],['cities','Different cities'],['countries','Different countries']]},
+ {id:'p_family',show:a=>(a.status==='dating')&&under35(a),type:'one',t:'Does your family know about the relationship?',o:[['yes','Yes'],['some','Some of them'],['no','No'],['na','Prefer not to say']]},
+ {id:'p_often',show:partner,type:'one',t:'How often do you two disagree about something?',o:[['rarely','Rarely'],['monthly','About once a month'],['weekly','About once a week'],['daily','Most days']]},
+ {id:'p_topics',show:partner,type:'multi',max:3,t:'What do you disagree about most?',sub:'Pick up to 3.',o:TOPICS},
+ {id:'p_repeat',show:a=>partner(a)&&a.p_often!=='rarely',type:'one',t:'In the last 3 months, has the same disagreement come up more than once?',o:[['no','No'],['2to3','Yes, 2 or 3 times'],['4plus','Yes, 4 times or more'],['unsure','Not sure']]},
+ {id:'p_end',show:partner,type:'one',t:'How does a disagreement usually end?',o:[['settle','We talk it through and settle it'],['drop','We drop it without settling it'],['givein','One of us gives in'],['open','It stays open for days'],['depends','It depends']]},
+ {id:'p_agree',show:partner,type:'one',t:'Have you two ever agreed on who does what, for example with money, plans or time?',o:[['worked','Yes, and it worked'],['faded','Yes, but it didn\u2019t last'],['talked','We talked, but never agreed'],['never','We\u2019ve never talked about it']]},
+ {id:'p_invite',show:partner,type:'scale',t:'If your partner invited you to an app to talk things through together, how would you feel?',s:SCALE('Put off','Glad')},
+ {id:'p_invite_mean',show:partner,type:'one',t:'What would you think the invitation meant?',o:[['fix','They want to sort things out'],['serious','Something is seriously wrong'],['win','They want to win an argument'],['curious','They\u2019re just curious'],['unsure','Not sure']]},
+
+ /* ---- Single ---- */
+ {id:'s_past',show:ended,type:'multi',max:3,t:'In your last relationship, what did you disagree about most?',sub:'Pick up to 3.',o:TOPICS},
+ {id:'s_handled',show:ended,type:'scale',t:'Looking back, how well were disagreements handled?',s:SCALE('Badly','Well')},
+ {id:'s_stopped',show:a=>a.status==='never',type:'multi',max:3,t:'What has kept a relationship from happening so far?',sub:'Pick up to 3.',o:[['right','Haven\u2019t met the right person'],['focus','Focused on studies or work'],['family','Family expectations'],['chances','Few chances to meet people'],['ready','Not ready yet'],['notlooking','Not looking right now'],['na','Prefer not to say',1]]},
+ {id:'s_looking',show:a=>grp(a)==='single',type:'one',t:'Are you looking for a relationship right now?',o:[['active','Yes, actively'],['open','Open to it'],['no','Not right now'],['unsure','Not sure']]},
+ {id:'s_meet',show:a=>grp(a)==='single'||grp(a)==='after',type:'multi',max:3,t:'How would you most like to meet someone?',sub:'Pick up to 3.',o:a=>[['friends','Through friends'],['family','Through family'],['apps','Dating apps'],['workcollege',young(a)?'At college or work':'At work'],['events','Events, hobbies or community'],...(!young(a)?[['matrimony','Matrimonial sites']]:[]),['unsure','Not sure',1]]},
+ {id:'s_dapp',show:a=>grp(a)==='single'||grp(a)==='after',type:'one',t:'Do you use a dating app now?',o:[['yes','Yes'],['before','I used one before, not now'],['never','Never']]},
+ {id:'s_pressure',show:a=>(grp(a)==='single'||grp(a)==='after')&&!over45(a),type:'scale',t:'How much pressure do you feel from family about marriage?',s:SCALE('None','A lot')},
+
+ /* ---- After separation or divorce ---- */
+ {id:'a_when',show:a=>grp(a)==='after',type:'one',t:'How long ago did the relationship end?',o:[['lt1','Under 1 year'],['1to3','1 to 3 years'],['gt3','Over 3 years']]},
+ {id:'a_past',show:a=>grp(a)==='after',type:'multi',max:3,t:'What did you two disagree about most?',sub:'Pick up to 3.',o:TOPICS},
+ {id:'a_hard',show:a=>grp(a)==='after',type:'multi',max:3,t:'What has been hardest since then?',sub:'Pick up to 3.',o:a=>[['alone','Feeling alone'],['family','My family\u2019s reaction'],['money','Money and living costs'],...(!young(a)?[['kids','Sharing time with children']]:[]),['social','My social life'],['trust','Trusting someone new'],['dating','Starting to date again'],['none','Nothing in particular',1]]},
+ {id:'a_open',show:a=>grp(a)==='after'||grp(a)==='widowed',type:'scale',t:a=>grp(a)==='widowed'?'How open are you to companionship or a new relationship?':'How open are you to a new relationship?',s:SCALE('Not at all','Very open')},
+
+ /* ---- Everyone ---- */
+ {id:'c_values',type:'rank',n:3,t:'What matters most to you in a relationship?',sub:'Tap your top 3, in order.',o:[['trust','Trust'],['respect','Respect'],['talk','Talking openly'],['fun','Fun together'],['goals','Shared goals'],['family','Family approval'],['space','Space to be yourself'],['background','Similar background'],['attraction','Attraction'],['money','Financial stability'],['values','Shared values']]},
+ {id:'c_deal',type:'multi',max:3,t:'Which of these would be deal-breakers for you?',sub:'Pick up to 3.',o:[['lying','Lying'],['control','Controlling behaviour'],['disrespect','Disrespect'],['goals','Very different life goals'],['talk','Not talking things through'],['jealous','Constant jealousy'],['career','Not supporting my career'],['family','Not getting along with my family']]},
+ {id:'c_ideas_from',show:a=>under35(a)&&!partner(a),type:'multi',max:3,t:'Where do your ideas about relationships mostly come from?',sub:'Pick up to 3.',o:[['family','Family'],['friends','Friends'],['films','Films and shows'],['social','Social media'],['books','Books'],['own','My own experience']]},
+ {id:'c_talkto',type:'multi',t:'When something about love or a relationship bothers you, who do you talk to?',sub:'Pick all that apply.',o:a=>[...(partner(a)?[['partner','My partner']]:[]),['friends','Friends'],['siblings','Siblings or cousins'],['parents','Parents'],['counsellor','A counsellor or therapist'],['ai','An AI chatbot'],['creators','Videos or creators online'],['communities','Online communities'],['noone','No one',1]]},
+ {id:'c_ai',type:'one',t:'Have you ever asked an AI chatbot, like ChatGPT or Gemini, about love or relationships?',o:[['often','Often'],['few','A few times'],['once','Once'],['never','Never']]},
+ {id:'c_ai_help',show:a=>a.c_ai&&a.c_ai!=='never',type:'scale',t:'How helpful was it?',s:SCALE('Not helpful','Very helpful')},
+
+ /* ---- Privacy ---- */
+ {id:'v_worry',type:'scale',t:'How would you feel if someone else saw an app about your relationship on your phone?',s:SCALE('Fine with it','Very uneasy')},
+ {id:'v_who',type:'multi',t:'Who would you least want to see it?',sub:'Pick all that apply.',o:a=>[['parents','Parents'],['siblings','Siblings'],...(partner(a)?[['partner','My partner']]:[['seeing','Someone I\u2019m seeing']]),...(a.status==='married'||a.status==='engaged'?[['inlaws','In-laws']]:[]),...(!under35(a)?[['kids','My children']]:[]),['friends','Friends'],['work',young(a)?'People at college or work':'People at work'],['none','No one in particular',1]]},
+ {id:'v_safe',type:'multi',max:3,t:'What would help you feel safe using an app like this?',sub:'Pick up to 3.',o:[['plain','A plain app name and icon'],['lock','A lock or PIN on the app'],['quiet','Notifications that hide the text'],['delete','Delete everything with one tap'],['india','My data stays in India'],['consent','Nothing shared without my OK'],['nohuman','No person reads my chats'],['unsure','Not sure',1]]},
+ {id:'v_ai',type:'scale',t:a=>partner(a)?'How comfortable would you be talking through a real disagreement with an AI that hears both of you?':'If you were in a relationship, how comfortable would you be talking through a disagreement with an AI that hears both of you?',s:SCALE('Not at all','Very')},
+
+ /* ---- Ideas (order shuffled per person) ---- */
+ {id:'i_coach_use',idea:COACH,type:'scale',t:'How useful would this be for you?',s:SCALE('Not useful','Very useful'),grp:'coach'},
+ {id:'i_coach_freq',idea:COACH,type:'one',t:'How often would you use it?',o:[['daily','Every day'],['few','A few times a week'],['weekly','About once a week'],['sometimes','Now and then'],['never','Never']],grp:'coach'},
+ {id:'i_shared_use',idea:SHARED,type:'scale',t:a=>partner(a)?'How useful would this be for the two of you?':'If you were in a relationship, how useful would this be?',s:SCALE('Not useful','Very useful'),grp:'shared'},
+ {id:'i_shared_try',show:partner,idea:SHARED,type:'one',t:'Would you and your partner try it?',o:[['yes','Yes'],['maybe','Maybe'],['me','I would, my partner wouldn\u2019t'],['no','No']],grp:'shared'},
+ {id:'i_keep',show:partner,type:'one',t:'If you could have only one, which would you keep?',o:[['coach','Idea 1: the private coach'],['shared','Idea 2: the shared space'],['neither','Neither']]},
+ {id:'i_worry',type:'multi',max:2,t:'What would worry you about these ideas?',sub:'Pick up to 2.',o:a=>[['privacy','Privacy of my chats'],['wrong','The AI getting it wrong'],['awkward','It feels awkward'],...(partner(a)?[['against','My partner using it against me']]:[]),['cost','The cost'],['found','Someone finding out'],['nothing','Nothing much',1]]},
+
+ /* ---- Paying ---- */
+ {id:'m_pay',type:'multi',t:'Which of these do you pay for yourself now?',sub:'Pick all that apply.',o:[['music','Music streaming'],['video','Video streaming'],['dating','A dating app plan'],['fitness','A fitness or meditation app'],['cloud','Cloud storage'],['courses','Online courses'],['none','None of these',1]]},
+ {id:'m_fair',type:'one',t:a=>partner(a)?'What feels like a fair monthly price for something like this, for both of you together?':'What feels like a fair monthly price for something like this?',o:[['free','I\u2019d only use it free'],['99','Up to \u20b999'],['299','\u20b9100 to \u20b9299'],['499','\u20b9300 to \u20b9499'],['999','\u20b9500 to \u20b9999'],['1000','\u20b91,000 or more']]},
+ {id:'m_who',show:a=>partner(a)&&a.m_fair!=='free',type:'one',t:'Who would pay for it?',o:[['me','Me'],['partner','My partner'],['split','We\u2019d split it'],['neither','Neither of us']]},
+ {id:'m_plan',show:a=>a.m_fair!=='free',type:'one',t:'How would you rather pay?',o:[['month','Every month'],['quarter','Every 3 months, a bit cheaper'],['year','Once a year, cheapest'],['once','One payment, no plan']]},
+ {id:'c_interest',type:'scale',t:'How interested are you in trying something like this?',s:SCALE('Not at all','Very')}
+];
+
+/* ================= State ================= */
+const $=id=>document.getElementById(id);
+const main=$('main');
+const startHTML=main.innerHTML;
+let S={view:'start',a:{},at:0,started:0,order:Math.random()<.5?'coach-first':'shared-first',hist:[]};
+const val=(x,a)=>typeof x==='function'?x(a):x;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function ordered(){
+ if(S.order==='coach-first')return Q;
+ const out=[],c=Q.filter(q=>q.grp==='coach'),s=Q.filter(q=>q.grp==='shared');let placed=false;
+ for(const q of Q){if(q.grp){if(!placed){out.push(...s,...c);placed=true}continue}out.push(q)}
+ return out;
+}
+function visible(){const a=S.a;return ordered().filter(q=>!q.show||q.show(a))}
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+
+function render(){
+ save();
+ $('top').hidden=S.view!=='q';
+ if(S.view==='start'){main.innerHTML=startHTML;$('start').onclick=begin;return}
+ if(S.view==='out'){main.innerHTML=`<div class="done"><h2>Thanks for stopping by</h2><p>This survey is for people aged 18 and over, so there's nothing more to answer. Take care!</p></div>`;return}
+ if(S.view==='end')return renderEnd();
+ const vis=visible();
+ if(S.at>=vis.length)return finish();
+ const q=vis[S.at],a=S.a;
+ $('bar').style.width=Math.round(S.at/vis.length*100)+'%';
+ $('barw').setAttribute('aria-valuenow',Math.round(S.at/vis.length*100));
+ $('back').hidden=S.at===0;
+ const cur=a[q.id];
+ let body='';
+ if(q.type==='scale'){
+  const s=q.s;
+  body=`<div class="scale" role="group" aria-label="${esc(s.lo)} to ${esc(s.hi)}">${[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" aria-pressed="${cur===n}" aria-label="${n} of 5${n===1?', '+esc(s.lo):n===5?', '+esc(s.hi):''}">${n}</button>`).join('')}</div><div class="ends"><span>${esc(s.lo)}</span><span>${esc(s.hi)}</span></div>`;
+ }else{
+  const opts=val(q.o,a),multi=q.type!=='one';
+  const sel=Array.isArray(cur)?cur:(cur!=null?[cur]:[]);
+  body=`<div class="opts" role="group">${opts.map(([v,l,x])=>{
+   const i=sel.indexOf(v),on=i>-1;
+   const note=typeof x==='string'?`<span class="sub" style="display:block;margin:2px 0 0">${esc(x)}</span>`:'';
+   return `<button type="button" class="opt${multi?' multi':''}" data-v="${esc(v)}" aria-pressed="${on}"><span class="mk" aria-hidden="true">${q.type==='rank'&&on?i+1:on?'\u2713':''}</span><span>${esc(l)}${note}</span></button>`}).join('')}</div>`;
+  if(multi)body+=`<p class="hint" id="hint"></p><button class="pri" id="next" type="button">Next</button>`;
+ }
+ const idea=q.idea?`<div class="idea"><small>${esc(q.idea.tag)}</small><p>${esc(q.idea.text)}</p></div>`:'';
+ const skip=q.req?'':`<button class="ghost" id="skip" type="button">${esc(q.skipLabel||'Skip this question')}</button>`;
+ main.innerHTML=`${idea}<p class="qno">${S.at+1} of ${vis.length}</p><h2 id="qt">${esc(val(q.t,a))}</h2>${q.sub?`<p class="sub">${esc(q.sub)}</p>`:''}${body}${skip}`;
+ bind(q);
+ $('qt').focus?.({preventScroll:true});
+}
+
+function bind(q){
+ const a=S.a;
+ if(q.type==='scale'){
+  main.querySelectorAll('.scale button').forEach(b=>b.onclick=()=>{a[q.id]=+b.dataset.v;mark(b,'.scale button');advance()});
+ }else if(q.type==='one'){
+  main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{a[q.id]=b.dataset.v;mark(b,'.opt');
+   if(q.id==='age'&&b.dataset.v==='under18'){setTimeout(()=>{S.a={};S.view='out';render()},220);return}
+   advance()});
+ }else{
+  const opts=val(q.o,a),ex=new Set(opts.filter(o=>o[2]===1).map(o=>o[0]));
+  const lim=q.type==='rank'?q.n:q.max;
+  const upd=()=>{
+   const sel=a[q.id]||[];
+   main.querySelectorAll('.opt').forEach(b=>{const i=sel.indexOf(b.dataset.v);b.setAttribute('aria-pressed',i>-1);b.querySelector('.mk').textContent=i>-1?(q.type==='rank'?i+1:'\u2713'):''});
+   $('next').disabled=!sel.length;
+   $('hint').textContent=q.type==='rank'?(sel.length<lim?`${sel.length} of ${lim} picked`:'Tap Next, or tap one to undo it'):(lim&&sel.length>=lim?`That's ${lim}. Tap one to swap it out.`:'');
+  };
+  main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   const v=b.dataset.v;let sel=(a[q.id]||[]).slice();
+   if(sel.includes(v))sel=sel.filter(x=>x!==v);
+   else if(ex.has(v))sel=[v];
+   else{sel=sel.filter(x=>!ex.has(x));if(lim&&sel.length>=lim){if(q.type==='rank')return;sel.shift()}sel.push(v)}
+   a[q.id]=sel;if(!sel.length)delete a[q.id];upd();save();
+  });
+  $('next').onclick=()=>{if(a[q.id]&&a[q.id].length)go(1)};
+  upd();
+ }
+ const sk=$('skip');if(sk)sk.onclick=()=>{delete a[q.id];a._skipped=(a._skipped||0)+1;go(1)};
+}
+function mark(b,sel){main.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b))}
+let tmr;function advance(){clearTimeout(tmr);save();tmr=setTimeout(()=>go(1),220)}
+function go(d){
+ clearTimeout(tmr);
+ if(d>0){S.hist.push(S.at);S.at++}else{S.at=S.hist.length?S.hist.pop():0}
+ // answers on questions that are no longer shown are dropped at the end
+ render();window.scrollTo({top:0});
+}
+function begin(){S.view='q';S.at=0;S.hist=[];S.started=Date.now();render()}
+$('back').onclick=()=>go(-1);
+
+let sending=false;
+async function finish(){
+ if(sending)return;sending=true;
+ const vis=visible(),keep={};
+ for(const q of vis)if(S.a[q.id]!==undefined)keep[q.id]=S.a[q.id];
+ keep._order=S.order;keep._skipped=S.a._skipped||0;
+ const row={survey_version:VERSION,age_band:keep.age,status:keep.status||null,path:grp(keep),duration_sec:Math.min(86400,Math.round((Date.now()-S.started)/1000)),answers:keep};
+ S.view='end';S.row=row;S.sent=null;main.innerHTML=`<div class="done"><h2>Saving your answers\u2026</h2></div>`;$('top').hidden=true;
+ S.sent=await sendOrQueue(row);sending=false;render();
+}
+function renderEnd(){
+ const preview=!!window.claude;
+ main.innerHTML=`<div class="done">
+  <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--hot)"/><path d="M36 62l16 16 32-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>Thank you!</h2>
+  <p>${S.sent?'Your answers are in.':'Your answers are saved on this phone and will be sent the next time you open this page online.'}</p>
+  <p class="sub">If you know someone who'd like to share their view, feel free to pass this on.</p>
+  ${preview?`<details><summary>Preview only: what this response would save</summary><pre id="pv"></pre></details>`:''}
+ </div>`;
+ if(preview)$('pv').textContent=JSON.stringify(S.row,null,2);
+}
+
+/* ================= Start ================= */
+const boot=d=>{if(d&&d.view&&d.view!=='end'&&d.a){S=Object.assign(S,d);}render();flushQueue()};
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
