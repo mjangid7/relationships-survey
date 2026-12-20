@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Relationships today: a quick survey</title>
+<script>
+/* =====================  SETUP  =====================
+   Fill these in to save answers. Leave them empty and the
+   survey runs as a preview that saves nothing.
+   Use the project's PUBLISHABLE (anon) key only, never the service key. */
+window.SURVEY_CONFIG = {
+  SUPABASE_URL: "https://suuhwvkdcuxymkabsous.supabase.co",
+  SUPABASE_KEY: "sb_publishable_pO68hpsXUQtvANl2YyyQBA_YlLbKmDv",  // publishable key: can only add answers
+  TABLE: "survey_responses",
+  VERSION: "2026-12-v1"
+};
+/* =================================================== */
+</script>
+<style>
+  :root{
+    --bg:#FBF7F3; --card:#FFFFFF; --ink:#2A2226; --muted:#6F6368; --line:#E9DFE3;
+    --accent:#8A3F6B; --accent-ink:#FFFFFF; --soft:#F5E9F0; --soft-ink:#5E2747;
+    --focus:#C77DA3; --ok:#2E7D5B;
+    --r:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme=light]){
+      --bg:#17131A; --card:#221C25; --ink:#F3ECF1; --muted:#B9ABB4; --line:#3A3040;
+      --accent:#D58AB4; --accent-ink:#1B1220; --soft:#3A2636; --soft-ink:#F6DDEB; --focus:#E7A9CB;
+    }
+  }
+  :root[data-theme=dark]{
+      --bg:#17131A; --card:#221C25; --ink:#F3ECF1; --muted:#B9ABB4; --line:#3A3040;
+      --accent:#D58AB4; --accent-ink:#1B1220; --soft:#3A2636; --soft-ink:#F6DDEB; --focus:#E7A9CB;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font: 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  }
+  .app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 18px calc(18px + env(safe-area-inset-bottom))}
+  header{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:2}
+  .toprow{display:flex;align-items:center;gap:10px;min-height:36px}
+  .back{border:0;background:none;color:var(--muted);font:inherit;font-size:15px;padding:6px 8px 6px 0;cursor:pointer}
+  .back[hidden]{display:none}
+  .count{margin-left:auto;font-size:13px;color:var(--muted)}
+  .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+  .preview{font-size:12.5px;color:var(--soft-ink);background:var(--soft);border-radius:10px;padding:6px 10px;margin-top:8px;text-align:center}
+  main{flex:1;display:flex;flex-direction:column;padding-top:8px}
+  .screen{animation:in .28s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.screen{animation:none}.bar>i{transition:none}}
+  h1{font-size:27px;line-height:1.2;margin:18px 0 10px;letter-spacing:-.01em}
+  h2{font-size:22px;line-height:1.28;margin:12px 0 6px;letter-spacing:-.005em}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:15.5px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:var(--r);
+    padding:15px 16px;font:inherit;font-size:16.5px;cursor:pointer;min-height:56px;
+    transition:border-color .15s, background .15s, transform .08s;
+  }
+  .opt:active{transform:scale(.99)}
+  .opt:focus-visible,.btn:focus-visible,.scale button:focus-visible,.link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+  .mark{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--accent-ink)}
+  .multi .mark{border-radius:7px}
+  .opt[aria-pressed="true"] .mark{background:var(--accent);border-color:var(--accent)}
+  .opt[aria-pressed="true"] .mark::after{content:"✓"}
+  .rank .opt[aria-pressed="true"] .mark::after{content:attr(data-n)}
+  .opt .t{flex:1}
+  .opt .d{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chips .opt{width:auto;min-height:46px;padding:10px 15px;border-radius:99px;font-size:15.5px}
+  .chips .mark{display:none}
+  .feature{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;margin:4px 0 18px}
+  .feature b{display:block;font-size:18px;margin-bottom:6px}
+  .feature ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+  .feature li{margin:3px 0}
+  .scale{display:grid;gap:8px}
+  .scale.s5{grid-template-columns:repeat(5,1fr)}
+  .scale.s11{grid-template-columns:repeat(6,1fr)}
+  .scale button{
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);
+    font:inherit;font-weight:600;font-size:18px;min-height:56px;cursor:pointer;padding:6px 0;
+  }
+  .scale button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .scale button small{display:block;font-weight:400;font-size:11.5px;line-height:1.2;margin-top:2px;opacity:.85}
+  .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13.5px;margin-top:8px;gap:12px}
+  .ends span:last-child{text-align:right}
+  .hint{color:var(--muted);font-size:14px;margin:-8px 0 14px}
+  footer{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 75%,transparent);padding:16px 0 4px;margin-top:auto;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+  .btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;font:inherit;font-weight:600;font-size:17px;min-height:54px;cursor:pointer;padding:0 22px}
+  .btn[disabled]{opacity:.38;cursor:default}
+  .link{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .points{list-style:none;padding:0;margin:8px 0 20px}
+  .points li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .points li:last-child{border-bottom:0}
+  .points .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--soft-ink);display:grid;place-items:center;font-size:15px}
+  .center{text-align:center;padding-top:10vh}
+  .big{font-size:52px;margin:0}
+  .err{color:#B3261E;font-size:14.5px;text-align:center}
+  @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .err{color:#F2B8B5}}
+  :root[data-theme=dark] .err{color:#F2B8B5}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="toprow">
+      <button class="back" id="back" hidden aria-label="Go back">‹ Back</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="preview" id="previewNote" hidden>Preview: answers aren't saved yet</div>
+  </header>
+  <main id="main" aria-live="polite"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const CFG = window.SURVEY_CONFIG || {};
+const LIVE = !!(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
+const DONE_KEY = "rel_survey_done_" + (CFG.VERSION || "v1");
+
+/* ---------- helpers on answers ---------- */
+const A = {};                 // answers by question id
+const age = () => A.age;      // "18-24" | "25-34" | "35-44" | "45-59" | "60+"
+const young = () => age()==="18-24" || age()==="25-34";
+const older = () => age()==="45-59" || age()==="60+";
+const st = () => A.status;    // may be undefined (skipped)
+const COUPLE = ["relationship","engaged","married"];
+const SINGLE = ["single","separated","widowed"];
+const isCouple = () => COUPLE.includes(st());
+const isSingle = () => SINGLE.includes(st());
+const isDating = () => st()==="dating";
+const unknownStatus = () => !st() || st()==="na" || st()==="complicated";
+const openToMeeting = () => isSingle() || isDating() || unknownStatus();
+const sharedSpace = () => isCouple() || isDating() || unknownStatus();
+const o = (v,label,d) => ({v,label,d});
+
+/* ---------- feature descriptions (plain words) ---------- */
+const FEATURES = {
+  me:{title:"A private space just for you",
+      points:["Short daily check-ins on how you feel","Calming tools, like a 3-minute breathing guide","Private voice notes and reflections","Your own goals and what matters to you"]},
+  us:{title:"A shared space for the two of you",
+      points:["Daily questions you both answer","Date ideas, small rituals and shared goals","A calm way to talk through a sticky topic","A cool-down timer when things get heated"]},
+  coach:{title:"An AI relationship coach",
+      points:["Chat any time, in English or Hinglish","Remembers your situation, and you can delete what it remembers","Practical next steps and scripts for hard talks","Help with family expectations, money talks and more"]},
+  match:{title:"Values-first matching",
+      points:["Profiles verified with a quick face check","You share what you want before photos","A small batch of thoughtful matches each week, no swiping","Easy report and block"]}
+};
+const featureOrder = () => {
+  const list = ["me","coach"];
+  if (sharedSpace()) list.push("us");
+  if (openToMeeting()) list.push("match");
+  return list;
+};
+
+/* ---------- questions ---------- */
+const Q = [
+{ id:"age", type:"single", required:true,
+  title:"First, which age group are you in?",
+  sub:"This decides which questions you'll see.",
+  options:[o("under18","Under 18"),o("18-24","18 to 24"),o("25-34","25 to 34"),o("35-44","35 to 44"),o("45-59","45 to 59"),o("60+","60 or older")] },
+
+{ id:"status", type:"single", skip:"I'd rather not say",
+  title:"Which best describes you right now?",
+  sub:"Optional. It helps us show questions that fit you.",
+  options: () => [
+    o("single","Single"),
+    o("dating","Dating or talking to someone"),
+    o("relationship","In a relationship"),
+    o("engaged","Engaged"),
+    o("married","Married"),
+    o("separated","Separated or divorced"),
+    ...(young() ? [] : [o("widowed","Widowed")]),
+    o("complicated","It's complicated")
+  ]},
+
+{ id:"gender", type:"single", skip:"Skip",
+  title:"How do you describe yourself?",
+  options:[o("woman","Woman"),o("man","Man"),o("nonbinary","Non-binary"),o("self","Prefer to self-describe")] },
+
+{ id:"city", type:"single",
+  title:"Where do you live?",
+  options:[o("metro","A big metro city","Delhi NCR, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata, Pune"),
+           o("city","Another city"),o("town","A small town or village"),o("abroad","Outside India")] },
+
+{ id:"living", type:"multi", skip:"Skip",
+  title:"Who do you live with?",
+  sub:"Tap all that apply.",
+  options: () => [
+    o("parents","Parents or family"),
+    ...(young() ? [o("hostel","Hostel or PG")] : []),
+    o("flatmates","Friends or flatmates"),
+    o("partner","Partner or spouse"),
+    ...(young() ? [] : [o("children","My children")]),
+    o("alone","I live alone")
+  ]},
+
+{ id:"work", type:"single",
+  title:"What do you mostly do?",
+  options: () => [
+    ...(older() ? [] : [o("student","Studying")]),
+    o("working","Working a job"),
+    o("business","Running my own work or business"),
+    o("home","Looking after home or family"),
+    o("seeking","Looking for work"),
+    ...(older() ? [o("retired","Retired")] : [])
+  ]},
+
+/* ----- couples ----- */
+{ id:"together_len", type:"single", show:isCouple,
+  title:"How long have you been together?",
+  options: () => young()
+    ? [o("lt6m","Less than 6 months"),o("6-12m","6 to 12 months"),o("1-3y","1 to 3 years"),o("3y+","More than 3 years")]
+    : [o("lt1y","Less than a year"),o("1-5y","1 to 5 years"),o("5-15y","5 to 15 years"),o("15y+","More than 15 years")] },
+
+{ id:"long_distance", type:"single", show:() => isCouple() && young(),
+  title:"Do you live in different cities?",
+  options:[o("yes","Yes, most of the time"),o("sometimes","Sometimes"),o("no","No")] },
+
+{ id:"family_know", type:"single", skip:"Skip", show:() => (isCouple() || isDating()) && young(),
+  title:"Who in your family knows about the two of you?",
+  options:[o("all","Everyone who matters"),o("some","Some people"),o("none","No one yet")] },
+
+{ id:"family_role", type:"scale5", show:() => isCouple() && !young(),
+  title:"How much do families shape decisions in your relationship?",
+  low:"Not at all", high:"A lot" },
+
+{ id:"couple_apps", type:"multi", show:isCouple,
+  title:"What do you two use to stay in sync?",
+  sub:"Tap all that apply.",
+  options:[o("whatsapp","WhatsApp or calls"),o("calendar","A shared calendar or notes"),o("money","An app to split money"),
+           o("rituals","Streaks, playlists or daily rituals"),o("coupleapp","An app made for couples"),o("nothing","Nothing in particular")] },
+
+/* ----- singles and daters ----- */
+{ id:"looking_for", type:"single", show:() => isSingle() || isDating() || st()==="complicated",
+  title:"What are you open to right now?",
+  options: () => [
+    o("notlooking","Not looking right now"),
+    o("casual","Something casual"),
+    o("serious","A serious relationship"),
+    o("marriage","Marriage"),
+    ...(older() ? [o("companion","Companionship")] : []),
+    o("unsure","Not sure yet")
+  ]},
+
+{ id:"meet_where", type:"multi", show:openToMeeting,
+  title:"Where do people like you meet someone these days?",
+  sub:"Tap all that apply.",
+  options: () => [
+    o("social","Instagram or other social media"),
+    o("college_work", young() ? "College or work" : "Work"),
+    o("friends","Through friends"),
+    o("apps","Dating apps"),
+    o("family","Family or a matrimony site"),
+    ...(young() ? [] : [o("community","Community, religious or hobby groups")]),
+    o("events","Events and meetups")
+  ]},
+
+{ id:"apps_used", type:"multi", show:openToMeeting,
+  title:"Which of these have you used in the last 6 months?",
+  sub:"Tap all that apply.",
+  options:[o("tinder","Tinder"),o("bumble","Bumble"),o("hinge","Hinge"),o("aisle","Aisle"),o("trulymadly","TrulyMadly"),
+           o("quackquack","QuackQuack"),o("matrimony","A matrimony site"),o("other","Another dating app"),o("none","None of these")],
+  chips:true, exclusive:"none" },
+
+{ id:"apps_feel", type:"scale5", show:() => openToMeeting() && A.apps_used && !A.apps_used.includes("none"),
+  title:"How do you feel about dating apps overall?",
+  low:"I dislike them", high:"I like them" },
+
+{ id:"safety", type:"multi", max:2, show:openToMeeting,
+  title:"What would make you feel safe meeting someone through an app?",
+  sub:"Pick up to 2.",
+  options:[o("id","Government ID checked"),o("face","A live face check"),o("video","A video call before meeting"),
+           o("hide","Hidden from people I know"),o("women_first","Women decide who can message"),o("report","Quick report and block")] },
+
+/* ----- everyone: help and advice ----- */
+{ id:"on_mind", type:"single",
+  title:"How often is your love life or relationship on your mind enough that you'd want help or ideas?",
+  options:[o("daily","Most days"),o("weekly","Every week"),o("monthly","Every month or so"),o("rarely","A few times a year"),o("never","Almost never")] },
+
+{ id:"advice_from", type:"multi",
+  title:"In the last 3 months, where did you turn for advice about love or relationships?",
+  sub:"Tap all that apply.",
+  options: () => [
+    o("friend","A friend"),o("sibling","A sibling or cousin"),o("parent","A parent or elder"),
+    ...(young() ? [] : [o("children","My grown-up children")]),
+    o("social","Instagram, YouTube or Reddit"),o("ai","An AI chat like ChatGPT or Gemini"),
+    o("counsellor","A counsellor or therapist"),o("noone","No one")
+  ], chips:true, exclusive:"noone" },
+
+{ id:"ai_comfort", type:"scale5",
+  title:"How comfortable would you be talking to an AI coach about your relationship?",
+  low:"Not at all", high:"Very comfortable" },
+
+{ id:"coach_value", type:"multi", max:2,
+  title:"What would make a relationship coach worth using over friends or a general chatbot?",
+  sub:"Pick up to 2.",
+  options:[o("remembers","It remembers my situation"),o("culture","It understands Indian families and culture"),
+           o("private","It's private and anonymous"),o("partner","My partner can join in"),
+           o("steps","It gives clear, practical steps"),o("language","It speaks Hindi or Hinglish"),o("none","None of these")],
+  exclusive:"none" },
+
+/* ----- everyone: privacy ----- */
+{ id:"phone_seen", type:"single", skip:"Skip",
+  title:"Does anyone else ever pick up or look through your phone?",
+  options:[o("often","Often"),o("sometimes","Sometimes"),o("rarely","Rarely"),o("never","Never")] },
+
+{ id:"privacy_needs", type:"multi",
+  title:"Which of these would you want in a relationship app?",
+  sub:"Tap all that apply.",
+  options:[o("lock","An app lock (PIN or fingerprint)"),o("icon","A plain, low-key app icon and name"),
+           o("quiet","Notifications that don't show what's inside"),o("delete","Delete all my data any time"),
+           o("nophone","Sign up without sharing contacts"),o("none","None of these matter to me")],
+  exclusive:"none" },
+
+/* ----- feature cards (added dynamically) ----- */
+{ id:"feat_me",    type:"feature", key:"me",    show:() => featureOrder().includes("me") },
+{ id:"feat_coach", type:"feature", key:"coach", show:() => featureOrder().includes("coach") },
+{ id:"feat_us",    type:"feature", key:"us",    show:() => featureOrder().includes("us") },
+{ id:"feat_match", type:"feature", key:"match", show:() => featureOrder().includes("match") },
+
+{ id:"open_first", type:"single",
+  title:"Which one would you open first?",
+  options: () => featureOrder().map(k => o(k, FEATURES[k].title)).concat([o("none","None of them")]) },
+
+{ id:"partner_join", type:"single", show:() => isCouple() || isDating(),
+  title:"If you started using a shared space like this, would your partner join you?",
+  options:[o("def_yes","Definitely"),o("prob_yes","Probably"),o("unsure","Not sure"),o("prob_no","Probably not"),o("def_no","Definitely not")] },
+
+{ id:"cycle_share", type:"single", skip:"Skip", show:() => (isCouple() || isDating()) && age()!=="60+",
+  title:"How would you feel about an optional feature that lets partners share period and cycle reminders?",
+  sub:"It would always be off unless the person whose cycle it is turns it on.",
+  options:[o("like","I'd like it"),o("maybe","Maybe, if it's fully in my control"),o("no","I wouldn't use it"),o("na","Doesn't apply to us")] },
+
+{ id:"wants", type:"rank", pick:3,
+  title:"What would you most want help with?",
+  sub:"Tap your top 3, in order.",
+  options: () => {
+    const list = [];
+    if (isCouple() || isDating()) list.push(o("communication","Talking things through better"),o("conflict","Handling arguments calmly"),o("spark","Keeping the spark alive"),o("dates","Date and plan ideas"));
+    if (isCouple() && !young()) list.push(o("parenting","Parenting as a team"));
+    if (isCouple() && young()) list.push(o("distance","Staying close across distance"));
+    if (openToMeeting()) list.push(o("meet","Meeting someone genuine"),o("know_want","Knowing what I want in a partner"));
+    if (st()==="separated" || st()==="widowed") list.push(o("restart","Moving on and starting again"));
+    if (older() && openToMeeting()) list.push(o("companion","Finding companionship"));
+    list.push(o("myself","Understanding myself better"),o("family","Handling family expectations"),o("money","Talking about money"),o("stress","Managing stress and mood"));
+    const seen = new Set(); return list.filter(x => !seen.has(x.v) && seen.add(x.v));
+  }},
+
+/* ----- money ----- */
+{ id:"paid_before", type:"single",
+  title:"Have you paid for any app or subscription in the last 6 months?",
+  sub:"Like music, video, storage or a dating app.",
+  options: () => [
+    o("self","Yes, I paid myself"),
+    ...(young() ? [o("parent","Yes, a parent paid")] : []),
+    o("partner","Yes, my partner paid or we shared"),
+    o("no","No")
+  ]},
+
+{ id:"fair_price", type:"single",
+  title: () => isCouple() ? "What would feel like a fair monthly price for an app like this, for both of you together?" : "What would feel like a fair monthly price for an app like this?",
+  options:[o("free","Only if it's free"),o("lt100","Under ₹100"),o("100-199","₹100 to ₹199"),o("200-349","₹200 to ₹349"),o("350-499","₹350 to ₹499"),o("500-799","₹500 to ₹799"),o("800+","₹800 or more")] },
+
+{ id:"too_much", type:"single", show:() => A.fair_price && A.fair_price!=="free",
+  title:"At what monthly price would it feel too expensive?",
+  options:[o("100","₹100"),o("200","₹200"),o("350","₹350"),o("500","₹500"),o("800","₹800"),o("1200","₹1,200 or more")] },
+
+{ id:"who_pays", type:"single", show:() => isCouple() && A.fair_price && A.fair_price!=="free",
+  title:"Who would most likely pay?",
+  options:[o("me","Me"),o("partner","My partner"),o("split","We'd split it")] },
+
+{ id:"plan_type", type:"single", show:() => A.fair_price && A.fair_price!=="free",
+  title:"How would you rather pay?",
+  options:[o("monthly","Monthly, cancel any time"),o("quarter","Every 3 months, a bit cheaper"),o("year","Yearly, the best price"),o("once","A one-time payment for a set course")] },
+
+/* ----- wrap up ----- */
+{ id:"likely", type:"scale11",
+  title:"How likely are you to try an app like this when it launches?",
+  low:"Not at all likely", high:"Extremely likely" },
+
+{ id:"recommend_to", type:"multi", show:() => A.likely !== undefined && A.likely >= 6,
+  title:"Who else do you think would find it useful?",
+  sub:"Tap all that apply.",
+  options:[o("friends","My friends"),o("siblings","Siblings or cousins"),o("couples","Couples I know"),o("parents","Parents' generation"),o("colleagues","Colleagues"),o("noone","No one I can think of")],
+  exclusive:"noone" }
+];
+
+/* ---------- engine ---------- */
+const main = document.getElementById("main");
+const foot = document.getElementById("foot");
+const backBtn = document.getElementById("back");
+const bar = document.getElementById("bar");
+const countEl = document.getElementById("count");
+const started = Date.now();
+let pos = -1;            // index into visible list; -1 = intro
+let history = [];
+let phase = "intro";     // intro | q | done | under18 | saving | error
+
+document.getElementById("previewNote").hidden = LIVE;
+
+const val = (x) => typeof x === "function" ? x() : x;
+const visible = () => Q.filter(q => !q.show || q.show());
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function setProgress(){
+  if (phase !== "q"){ bar.style.width = phase==="intro" ? "0%" : "100%"; countEl.textContent=""; return; }
+  const v = visible(); const i = v.indexOf(cur());
+  bar.style.width = Math.round(((i) / v.length) * 100) + "%";
+  countEl.textContent = (i+1) + " of " + v.length;
+}
+let current = null;
+const cur = () => current;
+
+function clearAnswersHiddenNow(){
+  // drop answers to questions no longer shown (after status/age change)
+  const shown = new Set(visible().map(q => q.id));
+  Object.keys(A).forEach(k => { if (!shown.has(k)) delete A[k]; });
+  // drop options no longer offered
+  visible().forEach(q => {
+    if (!q.options || A[q.id] === undefined) return;
+    const ok = new Set(val(q.options).map(x => x.v));
+    if (Array.isArray(A[q.id])) { A[q.id] = A[q.id].filter(x => ok.has(x)); if (!A[q.id].length) delete A[q.id]; }
+    else if (!ok.has(A[q.id])) delete A[q.id];
+  });
+}
+
+function render(){
+  setProgress();
+  backBtn.hidden = !(phase === "q");
+  foot.innerHTML = "";
+  if (phase === "intro") return renderIntro();
+  if (phase === "under18") return renderUnder18();
+  if (phase === "done") return renderDone();
+  if (phase === "saving") return renderSaving();
+  if (phase === "error") return renderError();
+  renderQ(current);
+}
+
+function screen(html){
+  main.innerHTML = '<div class="screen">' + html + '</div>';
+  window.scrollTo(0,0);
+}
+
+function renderIntro(){
+  if (localStorage.getItem(DONE_KEY)) {
+    screen('<div class="center"><p class="big">💛</p><h1>You\'ve already answered</h1><p class="sub">Thank you for your time. One response per person helps keep the results fair.</p></div>');
+    return;
+  }
+  screen(`
+    <h1>Help shape a new app for relationships</h1>
+    <p class="sub">We're building an app to help people with love and relationships, at every stage of life. We'd love to know what you'd want from it.</p>
+    <ul class="points">
+      <li><span class="ic">⏱</span><span>About 4 minutes. Just tap, no typing.</span></li>
+      <li><span class="ic">🔒</span><span>Anonymous. We don't ask for your name, phone number or email.</span></li>
+      <li><span class="ic">↩︎</span><span>Skip what you like, and stop any time. Nothing is saved unless you tap Submit at the end.</span></li>
+      <li><span class="ic">🙂</span><span>No right or wrong answers. Honest answers help most.</span></li>
+    </ul>`);
+  const b = btn("Start", () => { phase = "q"; history = []; go(Q[0]); });
+  foot.appendChild(b);
+}
+
+function renderUnder18(){
+  screen('<div class="center"><p class="big">🌱</p><h1>Thanks for stopping by</h1><p class="sub">This survey is for people aged 18 and over, so we won\'t ask you anything more. Nothing you tapped has been saved.</p></div>');
+}
+function renderSaving(){
+  screen('<div class="center"><p class="big">⏳</p><h2>Sending your answers…</h2></div>');
+}
+function renderDone(){
+  screen('<div class="center"><p class="big">💛</p><h1>Thank you!</h1><p class="sub">Your answers will help us build something that actually helps. You can close this page now.</p></div>');
+}
+function renderError(){
+  screen('<div class="center"><p class="big">📶</p><h2>That didn\'t go through</h2><p class="sub">Please check your connection and try again. Your answers are still here.</p></div>');
+  foot.appendChild(btn("Try again", submit));
+}
+
+function btn(label, fn, disabled){
+  const b = document.createElement("button");
+  b.className = "btn"; b.type = "button"; b.textContent = label; b.disabled = !!disabled; b.onclick = fn;
+  return b;
+}
+function linkBtn(label, fn){
+  const b = document.createElement("button");
+  b.className = "link"; b.type = "button"; b.textContent = label; b.onclick = fn; return b;
+}
+
+function go(q){ current = q; phase = "q"; render(); }
+
+function next(){
+  if (current.id === "age" && A.age === "under18") {
+    // nothing is kept or sent for under-18s
+    Object.keys(A).forEach(k => delete A[k]);
+    phase = "under18"; render(); return;
+  }
+  clearAnswersHiddenNow();
+  const v = visible(); const i = v.indexOf(current);
+  history.push(current);
+  if (i + 1 < v.length) go(v[i+1]); else submit();
+}
+function back(){
+  if (!history.length){ phase = "intro"; render(); return; }
+  go(history.pop());
+}
+backBtn.onclick = back;
+
+function renderQ(q){
+  const title = val(q.title);
+  if (q.type === "feature") return renderFeature(q);
+  let body = `<h2 id="qt">${esc(title)}</h2>` + (q.sub ? `<p class="sub">${esc(val(q.sub))}</p>` : "");
+  if (q.type === "single" || q.type === "multi" || q.type === "rank") {
+    const opts = val(q.options);
+    const cls = (q.chips ? "chips " : "opts ") + (q.type === "single" ? "" : q.type);
+    body += `<div class="${cls}" role="group" aria-labelledby="qt">` + opts.map(x =>
+      `<button type="button" class="opt" data-v="${esc(x.v)}" aria-pressed="false"><span class="mark" aria-hidden="true"></span><span class="t">${esc(x.label)}${x.d ? `<span class="d">${esc(x.d)}</span>` : ""}</span></button>`
+    ).join("") + `</div>`;
+    screen(body);
+    wireChoice(q, opts);
+  } else if (q.type === "scale5" || q.type === "scale11") {
+    const n = q.type === "scale5" ? 5 : 11, start = q.type === "scale5" ? 1 : 0;
+    body += `<div class="scale ${q.type==="scale5"?"s5":"s11"}" role="group" aria-labelledby="qt">`;
+    for (let k = start; k < start + n; k++) body += `<button type="button" data-v="${k}" aria-pressed="${A[q.id]===k}" aria-label="${k}${k===start?" ("+esc(q.low)+")":""}${k===start+n-1?" ("+esc(q.high)+")":""}">${k}</button>`;
+    body += `</div><div class="ends"><span>${esc(q.low)}</span><span>${esc(q.high)}</span></div>`;
+    screen(body);
+    main.querySelectorAll(".scale button").forEach(b => b.onclick = () => {
+      A[q.id] = Number(b.dataset.v);
+      main.querySelectorAll(".scale button").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
+      setTimeout(next, 220);
+    });
+    if (A[q.id] !== undefined) foot.appendChild(btn("Next", next));
+    addSkip(q);
+  }
+}
+
+function renderFeature(q){
+  const f = FEATURES[q.key];
+  let body = `<h2 id="qt">How useful would this be for you?</h2>
+    <div class="feature"><b>${esc(f.title)}</b><ul>${f.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+    <div class="scale s5" role="group" aria-labelledby="qt">`;
+  for (let k=1;k<=5;k++) body += `<button type="button" data-v="${k}" aria-pressed="${A[q.id]===k}" aria-label="${k}${k===1?" (Not useful)":""}${k===5?" (Very useful)":""}">${k}</button>`;
+  body += `</div><div class="ends"><span>Not useful</span><span>Very useful</span></div>`;
+  screen(body);
+  main.querySelectorAll(".scale button").forEach(b => b.onclick = () => {
+    A[q.id] = Number(b.dataset.v);
+    main.querySelectorAll(".scale button").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
+    setTimeout(next, 220);
+  });
+  if (A[q.id] !== undefined) foot.appendChild(btn("Next", next));
+}
+
+function addSkip(q){
+  if (q.skip) foot.appendChild(linkBtn(q.skip, () => { delete A[q.id]; if (q.id==="status") A.status = "na"; next(); }));
+}
+
+function wireChoice(q, opts){
+  const buttons = [...main.querySelectorAll(".opt")];
+  const paint = () => {
+    const a = A[q.id];
+    buttons.forEach(b => {
+      const v = b.dataset.v;
+      let on = false, n = "";
+      if (q.type === "single") on = a === v;
+      else if (Array.isArray(a)) { const i = a.indexOf(v); on = i >= 0; n = on ? String(i+1) : ""; }
+      b.setAttribute("aria-pressed", String(on));
+      const m = b.querySelector(".mark"); if (q.type === "rank") m.dataset.n = n;
+    });
+    if (nextBtn) {
+      const len = Array.isArray(a) ? a.length : 0;
+      nextBtn.disabled = q.type === "rank" ? len < Math.min(q.pick, opts.length) : len === 0;
+    }
+  };
+  let nextBtn = null;
+  if (q.type === "single") {
+    buttons.forEach(b => b.onclick = () => { A[q.id] = b.dataset.v; paint(); setTimeout(next, 220); });
+    if (A[q.id] !== undefined) foot.appendChild(btn("Next", next));
+  } else {
+    buttons.forEach(b => b.onclick = () => {
+      const v = b.dataset.v; let a = Array.isArray(A[q.id]) ? A[q.id].slice() : [];
+      if (a.includes(v)) a = a.filter(x => x !== v);
+      else {
+        if (q.exclusive && v === q.exclusive) a = [];
+        else if (q.exclusive) a = a.filter(x => x !== q.exclusive);
+        const cap = q.type === "rank" ? q.pick : q.max;
+        if (cap && a.length >= cap) { if (q.type === "rank") return; a.shift(); }
+        a.push(v);
+      }
+      if (a.length) A[q.id] = a; else delete A[q.id];
+      paint();
+    });
+    nextBtn = btn("Next", next, true);
+    foot.appendChild(nextBtn);
+  }
+  addSkip(q);
+  paint();
+}
+
+/* ---------- submit ---------- */
+async function submit(){
+  phase = "saving"; render();
+  clearAnswersHiddenNow();
+  const answers = Object.assign({}, A);
+  const row = {
+    survey_version: String(CFG.VERSION || "v1"),
+    age_group: answers.age,
+    rel_status: answers.status && answers.status !== "na" ? answers.status : null,
+    answers,
+    duration_sec: Math.round((Date.now() - started) / 1000)
+  };
+  if (!LIVE) { console.info("Preview mode, not saved:", row); finish(); return; }
+  try {
+    const url = CFG.SUPABASE_URL.replace(/\/+$/,"") + "/rest/v1/" + encodeURIComponent(CFG.TABLE || "survey_responses");
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": CFG.SUPABASE_KEY,
+        "Authorization": "Bearer " + CFG.SUPABASE_KEY,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(row)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    finish();
+  } catch (e) {
+    console.warn(e); phase = "error"; render();
+  }
+}
+function finish(){
+  if (LIVE) { try { localStorage.setItem(DONE_KEY, "1"); } catch(_){} }
+  phase = "done"; render();
+}
+
+render();
+})();
+</script>
+</body>
+</html>
